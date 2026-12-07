@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="{% block lang %}fr{% endblock %}">
     <head>
         <meta charset="UTF-8">
         <meta name=""viewport" content=""width=device-width, initial-scale=1">
         <title>{% block title %}E-portfolio{% endblock %} | Kristen PERREY</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/morph/bootstrap.min.
-cs">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/morph/bootstrap.min.css">
         {% block stylesheets %}
         {% endblock %}
 
@@ -20,7 +19,40 @@ cs">
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="d-flex flex-column min-vh-100">
+
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class "container">
+                <a class="navbar-brand" href="{{ path('app_home') }}" Kristen PERREY<\a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link {{app.current_route == 'app_home' ? 'active' }}" href="{{ path('app_home')}}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link {{app.current_route == 'app_cv' ? 'active' }}" href="{{ path('app_cv')}}">CV</a></li>
+                        <li class="nav-item"><a class="nav-link {{app.current_route == 'app_portfolio' ? 'active' }}" href="{{path('app_portfolio') }}">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link {{app.current_route == 'app_inscription' ? 'active' }}" href="{{path('app_inscription') }}">Télécharger mon CV</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container my-5 flex-grow-1">
+            {% for type, message in app.flashes %}
+                {% for message in message %}
+                    <div class="alert alert-{{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="bg-dark text-light py-4 mt-auto">
+            <div class="container text-center small">
+                <p class="mb-1">© {{ 'now'|date('Y') }} Kristen PERREY, BUT Réseaux et Télécommunications, groupe TP B1. Tous droits réservés.</p>
+                <p class="mb-1">Toute reproduction ou diffusion, même partielle, des textes, photos et du code de ce site sans mon autorisation écrite est interdite (Code de la propriété intellectuelle, article L122-4).</p>
+                <p class="mb-0">Photos personnelles ou libres de droits (Pixabay). Contact : <a class="link-light" href="mailto:kristen.perrey@etu.univ-st-etienne.fr">kristen.perrey@etu.univ-st-etienne.fr</a></p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

@@ -1,20 +1,39 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Hello HomeController!{% endblock %}
-
+{% block lang %}en{% endblock %}
+{% block title %}Home{% endblock %}
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/Cours/sae104/sae104/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>D:/Cours/sae104/sae104/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+    <section class="p-5 mb-5 bg-light rounded-3 text-center">
+        <img
+            src="{{ asset('images/profil.jpg') }}"
+            alt="Portrait of Kristen PERREY"
+            class="rounded-circle mb-3 photo-protegee"
+            width="150"
+            height="150"
+        >
+        <h1 class="display-5 fw-bold">Kristen PERREY</h1>
+        <p class="lead">First-year student in BUT Networks and Telecommunications
+            (BUT R&amp;T), TP group B1</p>
+        <p>I am passionate about networks and cybersecurity, and I am looking
+            for a work-study position for next year.</p>
+        <ul class="list-inline text-muted">
+            <li class="list-inline-item">Age: 18</li>
+            <li class="list-inline-item">City: Roanne, France</li>
+            <li class="list-inline-item">Email: kristen.perrey@etu.univ-st-etienne.fr</li>
+        </ul>
+        <a href="{{ path('app_cv') }}" class="btn btn-primary btn-lg">See my
+            resume</a>
+    </section>
+    <section id="pour-en-savoir-plus" class="container">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h4 mb-0">Learn more about me</h2>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Outside of school, I enjoy judo,
+                    friends and travelling. Click below to discover my passions and projects
+                    in pictures.</p>
+                <a href="{{ path('app_loisirs') }}" class="btn btn-outlineprimary">Discover my passions</a>
+            </div>
+        </div>
+    </section>
 {% endblock %}
