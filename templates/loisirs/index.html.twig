@@ -1,0 +1,57 @@
+{% extends 'modele.html.twig' %}
+
+{% block lang %}fr{% endblock %}
+{% block title %}Mes passions{% endblock %}
+
+{% block section1 %}
+
+    <h1 class="display-5 fw-bold">Mes passions</h1>
+    <p class="lead m-0">Ce que j'aime faire en dehors des cours.</p>
+
+{% endblock %}
+
+{% block section2 %}
+
+    <img src="{{ asset('images/loisir1.jpg') }}" alt="Le judo"
+        class="img-fluid rounded-3 mb-3 photo-protegee">
+    <h2 class="h4">Le judo / Jujitsu</h2>
+    <p class="mb-0">Je fait du judo / Jujitsu en club depuis 3 ans, 3 fois par semaine.</p>
+
+{% endblock %}
+
+{% block section3 %}
+
+    <img src="{{ asset('images/loisir2.jpg') }}" alt="Avec mes amis"
+        class="img-fluid rounded-3 mb-3 photo-protegee">
+    <h2 class="h4">Être avec mes amis</h2>
+    <p class="mb-0">J'aime passer du bon temps avec mes amis.</p>
+
+{% endblock %}
+
+{% block section4 %}
+
+    <div class="row align-items-center g-4">
+        <div class="col-md-5">
+            <img src="{{ asset('images/loisir3.jpg') }}" alt="Les voyages"
+                class="img-fluid rounded-3 photo-protegee">
+        </div>
+        <div class="col-md-7">
+            <h2 class="h4">Les voyages</h2>
+            <p class="mb-0">Mon prochain projet : aller en Corée du Sud à l'occasion des JMJ.</p>
+        </div>
+    </div> 
+
+{% endblock %}
+
+{% block section5 %}
+
+    <h2 class="h4">Mes projets</h2>
+    <p class="mb-0">Mon objectif est de pouvoir acquérir les compétence nécessaire afin d'administrateur réseau à l'issue de ce BUT</p>
+
+{% endblock %}
+
+{% block section6 %}
+
+    <a href="{{ path('app_home') }}" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+
+{% endblock %}
