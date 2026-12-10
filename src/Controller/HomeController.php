@@ -21,19 +21,19 @@ final class HomeController extends AbstractController
     {
         $loisirs = [
             [
-                'titre' => 'La photographie',
+                'titre' => 'Le judo',
                 'image' => 'loisir1.jpg',
-                'texte' => 'Je photographie des paysages depuis 3 ans.',
+                'texte' => 'Je fais du judo en club depuis 3 ans sur une fréquenc de 3 fois par semaine',
             ],
             [
-                'titre' => 'Le volley-ball',
+                'titre' => 'Etre avec mes amis',
                 'image' => 'loisir2.jpg',
-                'texte' => 'Je joue en club le mercredi soir.',
+                'texte' => 'J aime passer du bon temps avec mes amis',
             ],
             [
                 'titre' => 'Les voyages',
                 'image' => 'loisir3.jpg',
-                'texte' => 'Mon prochain projet : découvrir le Japon.',
+                'texte' => 'Mon prochain projet : aller en Corée du Sud pour l occasion des JMJ',
             ],
         ];
         return $this->render('home/loisirs.html.twig', [

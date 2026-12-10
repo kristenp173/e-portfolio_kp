@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    {# Section 1 : en-tête de la page (titre + phrase d'intro) #}
+    <section id="section1" class="p-5 mb-4 bg-light rounded-3 text-center">
+        {% block section1 %}{% endblock %}
+    </section>
+
+    {# Sections 2 et 3 : deux encadrés côte à côte #}
+    <div class="row g-4 mb-4">
+        <section id="section2" class="col-md-6">
+            <div class="card h-100 p-4">{% block section2 %}{% endblock %}</div>
+        </section>
+        <section id="section3" class="col-md-6">
+            <div class="card h-100 p-4">{% block section3 %}{% endblock %}</div>
+        </section>
+    </div>
+
+    {# Section 4 : premier bloc de contenu #}
+    <section id="section4" class="p-4 mb-4 bg-light rounded-3">
+        {% block section4 %}{% endblock %}
+    </section>
+
+    {# Section 5 : deuxième bloc de contenu #}
+    <section id="section5" class="p-4 mb-4 bg-light rounded-3">
+        {% block section5 %}{% endblock %}
+    </section>
+
+    {# Section 6 : appel à l'action en bas de page #}
+    <section id="section6" class="p-5 mb-4 bg-light rounded-3 text-center">
+        {% block section6 %}{% endblock %}
+    </section>
+
+{% endblock %}
