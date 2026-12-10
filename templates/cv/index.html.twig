@@ -1,17 +1,27 @@
-{% extends 'base.html.twig' %}
+{% extends 'modele.html.twig' %}
 
 {% block title %}CV | Kristen PERREY{% endblock %}
 
-{% block body %}
+{% block section1 %}
 
+    <h1 class="display-5 fw-bold">Administrateur réseaux</h1>
+    <p class="lead">Kristen PERREY, étudiant en BUT Réseau et Télécommunications, groupe TP B1</p>
+    <p class="mb-0">Roanne - kristen.perrey@etu.univ-st-etienne.fr - Recherche une alternance pour l'année 2027-2026</p>
+    
+{% endblock %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+{% block section2 %}
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/Cours/sae104/sae104/src/Controller/CvController.php</code></li>
-        <li>Your template at <code>D:/Cours/sae104/sae104/templates/cv/index.html.twig</code></li>
+    <h2 class="h4">Formations</h2>
+    <ul class="list-unstymed mb-0">
+        <li class="mb-3">
+            <strong>BUT Réseau et Télécommunication</strong><br>
+            IUT de Roanne, Université Jean Monnet - 2026 à ce jour
+        </li>
+        <li>
+            <strong>Bac STI2D option SIN mention BIEN</strong>
+            <br>Lycée Carnot, Roanne - 2023 à 2026
+        </li>
     </ul>
-</div>
+
 {% endblock %}
