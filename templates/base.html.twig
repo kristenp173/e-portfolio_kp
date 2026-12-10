@@ -30,6 +30,7 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link {{app.current_route == 'app_home' ? 'active' }}" href="{{ path('app_home')}}">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link {{app.current_route == 'app_loisirs' ? 'active' }}" href="{{ path('app_loisirs')}}">Mes passions</a></li>
                         <li class="nav-item"><a class="nav-link {{app.current_route == 'app_cv' ? 'active' }}" href="{{ path('app_cv')}}">CV</a></li>
                         <li class="nav-item"><a class="nav-link {{app.current_route == 'app_portfolio' ? 'active' }}" href="{{path('app_portfolio') }}">Portfolio</a></li>
                         <li class="nav-item"><a class="nav-link {{app.current_route == 'app_inscription' ? 'active' }}" href="{{path('app_inscription') }}">Télécharger mon CV</a></li>

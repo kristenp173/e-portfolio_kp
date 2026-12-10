@@ -1,39 +1,60 @@
-{% extends 'base.html.twig' %}
+{# templates/home/index.html.twig : l'accueil, rempli case par case dans modele.html.twig #}
+{% extends "modele.html.twig" %}
+
 {% block lang %}en{% endblock %}
 {% block title %}Home{% endblock %}
-{% block body %}
-    <section class="p-5 mb-5 bg-light rounded-3 text-center">
-        <img
-            src="{{ asset('images/profil.jpg') }}"
-            alt="Portrait of Kristen PERREY"
-            class="rounded-circle mb-3 photo-protegee"
-            width="150"
-            height="150"
-        >
-        <h1 class="display-5 fw-bold">Kristen PERREY</h1>
-        <p class="lead">First-year student in BUT Networks and Telecommunications
-            (BUT R&amp;T), TP group B1</p>
-        <p>I am passionate about networks and cybersecurity, and I am looking
-            for a work-study position for next year.</p>
-        <ul class="list-inline text-muted">
-            <li class="list-inline-item">Age: 18</li>
-            <li class="list-inline-item">City: Roanne, France</li>
-            <li class="list-inline-item">Email: kristen.perrey@etu.univ-st-etienne.fr</li>
-        </ul>
-        <a href="{{ path('app_cv') }}" class="btn btn-primary btn-lg">See my
-            resume</a>
-    </section>
-    <section id="pour-en-savoir-plus" class="p-5 mb-5 bg-light rounded-3 text-center">
-        <div class="card border-primary">
-            <div class="card-header bg-primary text-white">
-                <h2 class="h4 mb-0">Learn more about me</h2>
-            </div>
-            <div class="card-body">
-                <p class="card-text">Outside of school, I enjoy judo,
-                    friends and travelling. Click below to discover my passions and projects
-                    in pictures.</p>
-                <a href="{{ path('app_loisirs') }}" class="btn btn-outline-primary">Discover my passions</a>
-            </div>
-        </div>
-    </section>
+
+{% block section1 %}
+
+    <img src="{{ asset('images/profil.jpg') }}" 
+        alt="Portrait of Kristen PERREY"
+        class="rounded-circle mb-3 photo-protegee" 
+        width="150" 
+        height="150">
+    <h1 class="display-5 fw-bold">Kristen PERREY</h1>
+    <p class="lead">First-years student in BUT Networks and Telecommunications (BUT R&amp;T), TP group B1</p>
+    <p>I am passionaite about networks and cybersecurity, and I am looking for a work-study position for next year.</p>
+    <ul class="list-inline text-muted mb-0">
+        <li class="list-inline-item">Age : 18</li>
+        <li class="list-inline-item">City : Roanne, France</li>
+    </ul>
+
+{% endblock %}
+
+{% block section2 %}
+
+    <h2 class="h4 text-primary">Find out more</h2>
+    <p>Outside of school, I enojoy judo and ju-jitsu, spending time with my firends and travelling.
+        Click below to discover my passions in pictures.</p>
+    <a href="{{ path('app_loisirs') }}" class="btn btn-outline-primary mt-auto">Discover my passions</a>
+
+{% endblock %}
+
+{% block section3 %}
+
+    <h2 class="h4 text-primary">My skills portfolio</h2>
+    <p>See the skills I am building in BUT R&amp;T, with my proof and my reflective analysis.</p>
+    <a href="{{ path('app_portfolio') }}" class="btn btn-outline-primary mt-auto">See my portfolio</a>
+
+{% endblock %}
+
+{% block section4 %}
+
+    <h2 class="h4">My goals</h2>
+    <p class="mb-0">Next years, I would like to join a company as a work-study student in network.
+        I want to learn how real networks are designer, secured and maintained.</p>
+
+{% endblock %}
+
+{% block section5 %}
+
+    <h2 class="h4">Contact me</h2>
+    <p class="mb-0">Email : <a href="mailto:kristen.perrey@etu.univ-st-etienne.fr">kristen.perrey@etu.univ-st-etienne.fr</a></p>
+
+{% endblock %}
+
+{% block section6 %}
+
+    <a href="{{ path('app_cv') }}" class="btn btn-outline-primary btn-lg">See my resume</a>
+
 {% endblock %}
