@@ -12,16 +12,109 @@
 
 {% block section2 %}
 
-    <h2 class="h4">Formations</h2>
+    <h2 class="h4">Formations et certifications</h2>
     <ul class="list-unstymed mb-0">
         <li class="mb-3">
             <strong>BUT Réseau et Télécommunication</strong><br>
             IUT de Roanne, Université Jean Monnet - 2026 à ce jour
         </li>
-        <li>
+        <li class="mb-3">
+            <strong>Introduction à la cybersécurité - </strong>
+            <a href="{{ asset('images/Certification_cisco_perrey.pdf') }}" target="_blank" class="mb-3">Voir</a>
+            <br>Cisco Networking Academy - 2026
+        </li>
+        <li class="mb-3">
+            <strong>BAFA</strong>
+            <br>SDJES - 2026
+        </li>
+        <li class="mb-3">
             <strong>Bac STI2D option SIN mention BIEN</strong>
             <br>Lycée Carnot, Roanne - 2023 à 2026
         </li>
+        <li class="mb-3">
+            <strong>MOOC SecNumacadémie - </strong>
+            <a href="{{ asset('images/Certification_secnumacademie.pdf') }}" target="_blank" class="mb-3">Voir</a>
+            <br>ANSSI - 2025
+        </li>
     </ul>
+
+{% endblock %}
+
+{% block section3 %}
+
+    <h2 class="h4">Expériences professionnelles</h2>
+    <ul class="list-unstyled mb-0">
+        <li class="mb-3">
+            <strong>CDD Animateur</strong>
+            <br>ACLVV, Villerest, juillet 2026<br>
+            <span class="text-muted">Encadrement et animations d'enfants de 8 à 10 ans.</span>
+        </li>
+        <li class="mb-3">
+            <strong>CDD Préparation d'une foire aux vins</strong>
+            <br>Intermarché, Riorges, octobre 2025<br>
+            <span class="text-muted">Débalage, tri puis mis en place des bouteilles dans les rayons.</span>
+        </li>
+        <li class="mb-3">
+            <strong>Stagiaire</strong>
+            <br>Raccoon Cybersécurité, Roanne, aôut 2025<br>
+            <span class="text-muted">Immersion dans une entreprise spécialisé en cybersécurité et participation active lors de réunions profesionnelles.</span>
+        </li>
+        <li class="mb-3">
+            <strong>Stagiaire</strong>
+            <br>J&amp;J Developement, Roanne, juin 2024<br>
+            <span class="text-muted">Développement d'un jeu vidéo en 2D sous Unity</span>
+        </li>
+        <li class="mb-3">
+            <strong>Stagiaire</strong>
+            <br>Media Help, Roanne, février 2023<br>
+            <span class="text-muted">Préparation d'ordinateur pour des particuliers et montage / démontage d'ordinateur en vue de réparation</span>
+        </li>
+    </ul>
+
+{% endblock %}
+
+{% block section4 %}
+
+    <h2 class="h4">Compétences</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="h6">Réseaux et système</h3>
+            <ul>
+                <li>Adressage IP, configuration de switchs et routeurs Cisco</li>
+                <li>Linux : commande de base, administration</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h3 class="h6">Développement web</h3>
+            <ul>
+                <li>HTML, CSS, Bootstrap</li>
+                <li>PHP avec Symfony et Twig</li>
+            </ul>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block section5 %}
+
+    <h2 class="h4">Langues et qualités</h2>
+    <p class="mb-1">
+        <strong>Langue : </strong>
+        francais (langue maternelle), anglais (B1), espagnol (A2)    
+    </p>
+    <p class="mb-1">
+        <strong>Qualités : </strong>
+        curieux, sérieux, à l'écoute, polyvalent, esprit d'équipe
+    </p>
+    <p class="mb-0">
+        <strong>Centre d'intérêt : </strong>
+        judo et jujitsu, voyages
+    </p>
+
+{% endblock %}
+
+{% block section6 %}
+
+    <a href="{{ path('app_inscription') }}" class="btn btn-primary btn-lg">Télécharger mon CV</a>
 
 {% endblock %}
