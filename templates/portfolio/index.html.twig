@@ -1,6 +1,6 @@
 {% extends 'modele.html.twig' %}
 
-{% block title %}Portfolio{% endblock %}
+{% block title %}Portfolio | Kristen PERREY{% endblock %}
 
 {% block section1 %}
 
@@ -59,32 +59,70 @@
 
                     <h4 class="h6">Apprentissages critiques travaillés</h4>
                     <ul>
-                        <li>AC11.02 – Comprendre l'architecture des systèmes numériques et le codage de l'information (R1.01b)</li>
-                        <li>AC11.03 – Configurer les fonctions de base du réseau local (R1.01b)</li>
-                        <li>AC11.04 – Maîtriser les principes des systèmes d'exploitation (R1.01b, R1.08)</li>
-                        <li>AC11.05 – Savoir identifier les dysfonctionnements du réseau local (R1.01b, SAÉ 1.03)</li>
-                        <li>AC11.06 – Installer un poste client et expliquer la procédure (R1.08)</li>
+                        <li>AC11.01 – Maîtriser les lois fondamentales de l'électricité (R1.04 : mesure des tensions et des courants d'un montage à 5 résistances)</li>
+                        <li>AC11.02 – Comprendre l'architecture des systèmes numériques et le codage de l'information (R1.03 : décodage d'une trame ARP octet par octet ; R1.02 : comparaison IPv4 / IPv6)</li>
+                        <li>AC11.03 – Configurer les fonctions de base du réseau local (R1.03 : VLAN, trunk, mots de passe et sauvegarde TFTP d'un switch Cisco)</li>
+                        <li>AC11.04 – Maîtriser les principes des systèmes d'exploitation (R1.01c : machine virtuelle VirtualBox ; R1.02 : installation de Scapy sous Linux)</li>
+                        <li>AC11.05 – Savoir identifier les dysfonctionnements du réseau local (R1.01b : panne de passerelle ; SAÉ 1.03 : prise réseau défectueuse)</li>
+                        <li>AC11.06 – Installer un poste client et expliquer la procédure (R1.01b : postes et serveurs sous Packet Tracer)</li>
                     </ul>
 
                     <h4 class="h6">Preuve : AC11.05, identifier les dysfonctionnements du réseau local</h4>
-                    <p>Capture Wireshark du TP du 21/10/2026 : on voit les requêtes ping (ICMP) et les échanges ARP
-                        entre deux postes, ce qui m'a permis de vérifier que la liaison fonctionnait.</p>
+                    <p>Capture Wireshark du TP2 de R1.01b (21/10/2026), réalisé en binôme avec Erwan Boyer : on voit les requêtes
+                        ping (ICMP) et les échanges ARP entre nos deux postes, ce qui m'a permis de vérifier que la liaison fonctionnait
+                        avant de chercher pourquoi Internet ne répondait plus.</p>
                     <img src="{{ asset('images/AC11-05.png') }}" alt="Capture Wireshark : ping et ARP entre deux postes"
                          class="img-fluid rounded-3 mb-3 photo-protegee">
 
                     <h4 class="h6">Analyse réflexive</h4>
                     <dl class="mb-3">
-                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER : le TP, ce qu'on devait faire, les commandes utilisées (show, test de câble…).</dd>
-                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
-                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
-                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                        <dt>1. Expérience</dt>
+                        <dd>Dans la salle G-003, nous avons relié deux PC avec un câble RJ45 droit, relevé leurs adresses IP et MAC avec
+                            <code>ipconfig /all</code>, puis vérifié la liaison avec <code>ping</code> et <code>arp -a</code>.
+                            Quand nous avons mis des adresses fixes en 10.4.4.x, le ping vers www.google.fr ne marchait plus.
+                            Nous avons alors remis des adresses en 192.168.102.x avec 192.168.102.1 comme passerelle et comme DNS,
+                            et Internet est revenu. J'ai fini par un <code>tracert</code> vers le DNS public de Google.</dd>
+
+                        <dt>2. Ressenti</dt>
+                        <dd>Au début, j'ai été déstabilisée parce que les deux PC se pingaient bien mais n'allaient plus sur Internet.
+                            Quand nous avons trouvé que c'était la passerelle, j'ai été contente d'avoir compris la panne par moi-même.</dd>
+
+                        <dt>3. Évaluation</dt>
+                        <dd>Le diagnostic a marché : nous avons trouvé la cause et réparé la connexion. En revanche, nous avons d'abord
+                            fait fausse route en restant dans le réseau local, et nous n'avons pas eu le temps de finir tout le TP.</dd>
+
+                        <dt>4. Analyse</dt>
+                        <dd>Un poste ne peut sortir de son réseau que s'il connaît l'adresse de sa passerelle (le routeur), et il ne
+                            peut trouver www.google.fr que s'il connaît un serveur DNS. Avec 10.4.4.x, il n'y avait ni l'un ni l'autre.
+                            La capture Wireshark m'a aussi montré qu'avant chaque ping, ARP sert à trouver l'adresse MAC qui correspond
+                            à l'adresse IP, car les trames sont livrées avec les adresses MAC.</dd>
+
+                        <dt>5. Conclusion</dt>
+                        <dd>Je retiens qu'il faut tester une panne couche par couche : d'abord la liaison entre les postes, puis la
+                            passerelle, puis le DNS. Un ping qui marche en local ne veut pas dire que le réseau est bien configuré.</dd>
+
+                        <dt>6. Plan d'action</dt>
+                        <dd>La prochaine fois, je suivrai toujours le même ordre : <code>ipconfig /all</code>, ping de la passerelle,
+                            ping d'une adresse IP extérieure, ping d'un nom, puis <code>tracert</code>. Je veux aussi mieux gérer mon
+                            temps pour finir les TP.</dd>
                     </dl>
 
+                    <h4 class="h6">Autres traces de mon travail</h4>
+                    <ul>
+                        <li>R1.03 (TP du 27/11 au 11/12) : sur un switch Cisco, j'ai configuré le nom, les mots de passe, un VLAN
+                            d'administration, des VLAN « utilisateurs » et « direction », un trunk entre deux switchs (ping à 0 % de
+                            perte), et j'ai sauvegardé la configuration sur un serveur TFTP.</li>
+                        <li>R1.03 : j'ai vu dans Wireshark que le mot de passe Telnet passe en clair, lettre par lettre, alors qu'en
+                            SSH les données sont chiffrées.</li>
+                        <li>SAÉ 1.03 : nous avons trouvé la prise G007 Table_7 3 défectueuse (schéma de câblage incorrect) et proposé
+                            de la re-sertir selon la norme T568B.</li>
+                    </ul>
+
                     <h4 class="h6">Synthèse</h4>
-                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
-                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> trouver les adresses d'un poste, tester une connexion avec
+                        ping, arp et tracert, configurer un switch Cisco avec des VLAN et un trunk, et sauvegarder sa configuration.</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> AC11.06 (installer un poste client et expliquer la procédure),
+                        car je l'ai surtout fait en simulation sous Packet Tracer et dans une machine virtuelle.</p>
                 </div>
             </div>
         </div>
@@ -101,27 +139,61 @@
 
                     <h4 class="h6">Apprentissages critiques travaillés</h4>
                     <ul>
-                        <li>AC12.01 – Mesurer et analyser les signaux (SAÉ 1.03)</li>
-                        <li>AC12.05 – Communiquer avec un tiers et adapter son discours (SAÉ 1.03)</li>
+                        <li>AC12.01 – Mesurer, analyser et commenter les signaux (SAÉ 1.03 : audit Wi-Fi de la salle G007)</li>
+                        <li>AC12.02 – Caractériser des systèmes de transmission et découvrir leur modélisation mathématique (R1.13 : résolution approchée d'équations par dichotomie)</li>
+                        <li>AC12.03 – Déployer des supports de transmission (SAÉ 1.03 : test des 32 prises RJ45 et devis de câblage)</li>
+                        <li>AC12.04 – Connecter les systèmes de ToIP (R1.01b : repérage du serveur de téléphonie et du switch PoE dans la baie)</li>
+                        <li>AC12.05 – Communiquer avec un tiers et adapter son discours (SAÉ 1.03 : soutenance orale, partie en anglais)</li>
                     </ul>
 
-                    <h4 class="h6">Preuve : À COMPLÉTER (AC choisi)</h4>
-                    <p>À COMPLÉTER : décris la preuve en une ou deux phrases.
-                        <a href="{{ asset('preuves/AC12-01.png') }}" target="_blank">Voir la preuve</a></p>
+                    <h4 class="h6">Preuve : AC12.01, mesurer, analyser et commenter les signaux</h4>
+                    <p>Diapositive de notre soutenance de la SAÉ 1.03 (25/11/2026, avec Erwan Boyer) : mesures du Wi-Fi eduroam à
+                        32 emplacements de la salle G007, avec la puissance du signal (RSSI), le bruit et le rapport signal sur bruit (SNR).
+                        <a href="{{ asset('images/AC12-01.png') }}" target="_blank">Voir la preuve</a></p>
 
                     <h4 class="h6">Analyse réflexive</h4>
                     <dl class="mb-3">
-                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
-                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
-                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                        <dt>1. Expérience</dt>
+                        <dd>Avec Erwan, nous avons audité le Wi-Fi eduroam (WPA2-Enterprise, 802.1X) à 32 emplacements.
+                            Nous avons trouvé un RSSI moyen de -52,9 dBm, un bruit moyen de -88,2 dBm et un SNR moyen de 35,3 dB.
+                            26 points sur 32 avaient un SNR d'au moins 25 dB, mais l'emplacement 11 n'avait qu'un SNR de 9 dB
+                            (RSSI -76 dBm). Nous avons présenté ces résultats à l'oral.</dd>
+
+                        <dt>2. Ressenti</dt>
+                        <dd>Au début, les valeurs en dBm négatives me semblaient difficiles à lire. En comparant les emplacements entre eux,
+                            j'ai compris ce qu'elles voulaient dire et je me suis sentie plus à l'aise pour les commenter.</dd>
+
+                        <dt>3. Évaluation</dt>
+                        <dd>Nous avons réussi à mesurer toute la salle et à repérer une zone critique précise, l'emplacement 11.
+                            Nous avons aussi proposé une solution : ajouter ou déplacer un point d'accès et privilégier la bande 5 GHz.
+                            Nous n'avons pas pu vérifier cette solution par une nouvelle mesure.</dd>
+
+                        <dt>4. Analyse</dt>
+                        <dd>Le SNR compte plus que le signal seul : c'est l'écart entre le signal et le bruit. Quand il est faible, l'appareil
+                            baisse sa modulation, il occupe l'antenne plus longtemps et ralentit le débit de tous les utilisateurs.
+                            C'est pour cela qu'un seul point faible peut gêner toute la salle.</dd>
+
+                        <dt>5. Conclusion</dt>
+                        <dd>J'ai appris à mesurer un signal radio, à comparer les valeurs à un seuil (25 dB de SNR) et à en tirer
+                            une recommandation chiffrée pour un client.</dd>
+
+                        <dt>6. Plan d'action</dt>
+                        <dd>Je veux revoir les unités (dB et dBm) et les normes Wi-Fi (802.11n, ac, ax), et refaire une mesure après une
+                            correction pour vérifier qu'elle marche. Je veux aussi découvrir la ToIP en pratique, que je n'ai fait qu'observer.</dd>
                     </dl>
 
+                    <h4 class="h6">Autres traces de mon travail</h4>
+                    <ul>
+                        <li>SAÉ 1.03 : 32 prises testées au Fluke CableIQ, 31 qualifiées Gigabit (96,9 %), longueur moyenne 16,25 m.</li>
+                        <li>SAÉ 1.03 : devis de câblage de la salle à 13 871,36 € HT, avec une piste d'économie d'environ 5 500 € HT
+                            (câble Cat 6 en touret au lieu de cordons tout faits).</li>
+                    </ul>
+
                     <h4 class="h6">Synthèse</h4>
-                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
-                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> mesurer et commenter un signal Wi-Fi (RSSI, bruit, SNR),
+                        tester un câblage cuivre, chiffrer une installation et présenter des résultats à l'oral.</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> AC12.04 (connecter les systèmes de ToIP), car je n'ai fait
+                        qu'identifier le serveur de téléphonie Alcatel et le switch PoE, sans les configurer.</p>
                 </div>
             </div>
         </div>
@@ -138,35 +210,66 @@
 
                     <h4 class="h6">Apprentissages critiques travaillés</h4>
                     <ul>
-                        <li>AC13.01 – Utiliser un système informatique et ses outils (R1.07, R1.08)</li>
-                        <li>AC13.02 – Lire, exécuter, corriger et modifier un programme (R1.07, R1.08)</li>
-                        <li>AC13.03 – Traduire un algorithme dans un langage donné (R1.07, R1.08)</li>
-                        <li>AC13.04 – Connaître l'architecture et les technologies d'un site Web (SAÉ 1.04)</li>
-                        <li>AC13.05 – Choisir les mécanismes de gestion de données adaptés (R1.07)</li>
-                        <li>AC13.06 – S'intégrer dans un environnement de travail collaboratif (SAÉ 1.03)</li>
+                        <li>AC13.01 – Utiliser un système informatique et ses outils (Linux, VirtualBox, VS Code, gcc, Git)</li>
+                        <li>AC13.02 – Lire, exécuter, corriger et modifier un programme (R1.07 : TP en C et en Python)</li>
+                        <li>AC13.03 – Traduire un algorithme dans un langage donné (R1.07 : projet de tris en C et de fractales en Python)</li>
+                        <li>AC13.04 – Connaître l'architecture et les technologies d'un site Web (SAÉ 1.04 : ce site Symfony)</li>
+                        <li>AC13.05 – Choisir les mécanismes de gestion de données adaptés (SAÉ 1.05 : emploi du temps iCal converti en CSV en Python)</li>
+                        <li>AC13.06 – S'intégrer dans un environnement de travail collaboratif (travail en binôme, dépôts GitHub)</li>
                     </ul>
 
                     <h4 class="h6">Preuve : AC13.04, l'architecture et les technologies d'un site Web</h4>
-                    <p>Ce site e-portfolio, réalisé avec Symfony, Twig et Bootstrap pendant la SAÉ 1.04.
+                    <p>Ce site e-portfolio, réalisé avec Symfony, Twig et Bootstrap (thème Bootswatch Morph) pendant la SAÉ 1.04.
                         <a href="https://github.com/kristenp173/e-portfolio_kp" target="_blank">Voir le code sur GitHub</a></p>
 
                     <h4 class="h6">Analyse réflexive</h4>
                     <dl class="mb-3">
-                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER : routes, contrôleurs, héritage Twig (base, modèle, pages).</dd>
-                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
-                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER : ce qui a marché, les erreurs corrigées (guillemet oublié…).</dd>
-                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
-                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
-                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                        <dt>1. Expérience</dt>
+                        <dd>J'ai construit ce site avec Symfony : un contrôleur par page (accueil, passions, CV, portfolio, inscription),
+                            chacun avec sa route. Les pages héritent d'un modèle Twig commun (base, puis modèle à 6 sections, puis la page).
+                            J'ai ajouté un formulaire d'inscription qui garde l'accès au CV dans la session, et j'ai versionné le projet sur GitHub.</dd>
+
+                        <dt>2. Ressenti</dt>
+                        <dd>Au début, l'organisation de Symfony (src, templates, public) me paraissait compliquée. En avançant page par page,
+                            je l'ai comprise et je suis fière d'avoir un site complet que je peux expliquer.</dd>
+
+                        <dt>3. Évaluation</dt>
+                        <dd>Le site fonctionne et toutes les pages partagent le même modèle. J'ai dû corriger plusieurs erreurs : un guillemet
+                            oublié dans le src de ma photo, qui empêchait l'image de s'afficher, et des cartes de couleurs différentes à cause
+                            d'une classe manquante. J'ai aussi eu un problème de certificat SSL avec git clone au PC de l'IUT.</dd>
+
+                        <dt>4. Analyse</dt>
+                        <dd>Le contrôleur reçoit la requête de la route et renvoie un template avec <code>render()</code>. L'héritage Twig
+                            évite de recopier l'en-tête et le pied de page sur chaque page. La fonction <code>asset()</code> construit le
+                            bon chemin vers les fichiers du dossier public. Mes erreurs venaient surtout de petites fautes de syntaxe HTML.</dd>
+
+                        <dt>5. Conclusion</dt>
+                        <dd>Je sais maintenant expliquer le chemin d'une page : la route, le contrôleur, puis le template. Je retiens qu'il
+                            faut relire le code attentivement, car une seule faute peut casser l'affichage.</dd>
+
+                        <dt>6. Plan d'action</dt>
+                        <dd>Je veux apprendre à utiliser une base de données avec Doctrine pour ne plus écrire le contenu en dur,
+                            et faire des commits plus souvent pour garder l'historique de mon travail.</dd>
                     </dl>
 
+                    <h4 class="h6">Autres traces de mon travail</h4>
+                    <ul>
+                        <li>R1.07 (octobre-novembre) : programmes écrits en C et en Python (affranchissement, calculatrice, équation,
+                            binaire, caractères ASCII, nombre parfait…), compilés avec gcc.</li>
+                        <li>R1.07 (projet individuel de 6 h) : tri à bulles, par sélection et à peigne en C, avec comparaison
+                            des temps d'exécution, et tracé de fractales en Python.</li>
+                        <li>SAÉ 1.05 (10/12) : programme Python qui lit un emploi du temps iCalendar et l'exporte en CSV, en tenant compte
+                            du décalage UTC+1.</li>
+                    </ul>
+
                     <h4 class="h6">Synthèse</h4>
-                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
-                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> écrire et corriger des programmes simples en C et en Python,
+                        créer un site Symfony avec plusieurs pages et un formulaire, et utiliser Git et GitHub.</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> AC13.05 (choisir les mécanismes de gestion de données),
+                        car je n'ai pas encore utilisé de vraie base de données.</p>
                 </div>
             </div>
         </div>
-
     </div>
 
 {% endblock %}
@@ -174,8 +277,11 @@
 {% block section5 %}
 
     <h2 class="h4">Bilan et lien avec mon projet professionnel</h2>
-    <p class="mb-0">À COMPLÉTER : la compétence où tu es le plus à l'aise, celle à travailler,
-        et le lien avec l'alternance en réseaux que tu vises.</p>
+    <p>La compétence où je suis le plus à l'aise est RT1 : configurer un switch, créer des VLAN et trouver une panne
+        sont devenus des gestes que je sais refaire. Je dois encore progresser en RT2, surtout sur la téléphonie sur IP,
+        que je n'ai fait qu'observer, et en RT3 sur la gestion des données.</p>
+    <p class="mb-0">Je vise une alternance dans les réseaux. Les TP sur les switchs Cisco, la SAÉ 1.03 (câblage, Wi-Fi, devis)
+       et ce site me sert à présenter ces compétences à une entreprise.</p>
 
 {% endblock %}
 
