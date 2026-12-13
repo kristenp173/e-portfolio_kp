@@ -1,20 +1,186 @@
-{% extends 'base.html.twig' %}
+{% extends 'modele.html.twig' %}
 
-{% block title %}Hello PortfolioController!{% endblock %}
+{% block title %}Portfolio{% endblock %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+{% block section1 %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <h1 class="display-5 fw-bold">Mon portfolio de compétences</h1>
+    <p class="lead mb-0">Les 3 compétences du BUT Réseaux et Télécommunications en 1re année : pour chacune,
+        les apprentissages critiques (AC) travaillés, une preuve et mon analyse réflexive.</p>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/Cours/sae104/sae104/src/Controller/PortfolioController.php</code></li>
-        <li>Your template at <code>D:/Cours/sae104/sae104/templates/portfolio/index.html.twig</code></li>
-    </ul>
-</div>
+{% endblock %}
+
+{% block section2 %}
+
+    <h2 class="h4">Ma méthode : le modèle de Gibbs</h2>
+    <p>Pour chaque preuve, j'analyse mon travail en 6 étapes :</p>
+    <ol class="mb-0">
+        <li><strong>Expérience</strong> : ce que j'ai fait, dans quel contexte</li>
+        <li><strong>Ressenti</strong> : ma confiance, la difficulté perçue</li>
+        <li><strong>Évaluation</strong> : ce qui a marché ou non, au regard de l'AC</li>
+        <li><strong>Analyse</strong> : pourquoi, avec quels savoirs et outils</li>
+        <li><strong>Conclusion</strong> : ce que je retiens</li>
+        <li><strong>Plan d'action</strong> : comment je vais progresser</li>
+    </ol>
+
+{% endblock %}
+
+{% block section3 %}
+
+    <h2 class="h4">Mon auto-évaluation</h2>
+    <p>De 1 (débutante) à 4 (autonome) :</p>
+    <table class="table mb-0">
+        <thead>
+            <tr><th>Compétence</th><th>Niveau</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>RT1 – Administrer</td><td>3 / 4</td></tr>
+            <tr><td>RT2 – Connecter</td><td>3 / 4</td></tr>
+            <tr><td>RT3 – Programmer</td><td>3 / 4</td></tr>
+        </tbody>
+    </table>
+
+{% endblock %}
+
+{% block section4 %}
+
+    <h2 class="h4 mb-3">Mes compétences</h2>
+    <div class="accordion" id="competences">
+
+        <div class="accordion-item">
+            <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#rt1">
+                    RT1 – Administrer les réseaux et l'Internet
+                </button>
+            </h3>
+            <div id="rt1" class="accordion-collapse collapse show" data-bs-parent="#competences">
+                <div class="accordion-body">
+                    <p><span class="badge bg-primary">Niveau 1</span> Assister l'administrateur du réseau</p>
+
+                    <h4 class="h6">Apprentissages critiques travaillés</h4>
+                    <ul>
+                        <li>AC11.02 – Comprendre l'architecture des systèmes numériques et le codage de l'information (R1.01b)</li>
+                        <li>AC11.03 – Configurer les fonctions de base du réseau local (R1.01b)</li>
+                        <li>AC11.04 – Maîtriser les principes des systèmes d'exploitation (R1.01b, R1.08)</li>
+                        <li>AC11.05 – Savoir identifier les dysfonctionnements du réseau local (R1.01b, SAÉ 1.03)</li>
+                        <li>AC11.06 – Installer un poste client et expliquer la procédure (R1.08)</li>
+                    </ul>
+
+                    <h4 class="h6">Preuve : AC11.05, identifier les dysfonctionnements du réseau local</h4>
+                    <p>Capture Wireshark du TP du 21/10/2026 : on voit les requêtes ping (ICMP) et les échanges ARP
+                        entre deux postes, ce qui m'a permis de vérifier que la liaison fonctionnait.</p>
+                    <img src="{{ asset('images/AC11-05.png') }}" alt="Capture Wireshark : ping et ARP entre deux postes"
+                         class="img-fluid rounded-3 mb-3 photo-protegee">
+
+                    <h4 class="h6">Analyse réflexive</h4>
+                    <dl class="mb-3">
+                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER : le TP, ce qu'on devait faire, les commandes utilisées (show, test de câble…).</dd>
+                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
+                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
+                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                    </dl>
+
+                    <h4 class="h6">Synthèse</h4>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rt2">
+                    RT2 – Connecter les entreprises et les usagers
+                </button>
+            </h3>
+            <div id="rt2" class="accordion-collapse collapse" data-bs-parent="#competences">
+                <div class="accordion-body">
+                    <p><span class="badge bg-primary">Niveau 1</span> Découvrir les transmissions et la ToIP</p>
+
+                    <h4 class="h6">Apprentissages critiques travaillés</h4>
+                    <ul>
+                        <li>AC12.01 – Mesurer et analyser les signaux (SAÉ 1.03)</li>
+                        <li>AC12.05 – Communiquer avec un tiers et adapter son discours (SAÉ 1.03)</li>
+                    </ul>
+
+                    <h4 class="h6">Preuve : À COMPLÉTER (AC choisi)</h4>
+                    <p>À COMPLÉTER : décris la preuve en une ou deux phrases.
+                        <a href="{{ asset('preuves/AC12-01.png') }}" target="_blank">Voir la preuve</a></p>
+
+                    <h4 class="h6">Analyse réflexive</h4>
+                    <dl class="mb-3">
+                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
+                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
+                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                    </dl>
+
+                    <h4 class="h6">Synthèse</h4>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rt3">
+                    RT3 – Créer des outils et des applications informatiques pour les R&amp;T
+                </button>
+            </h3>
+            <div id="rt3" class="accordion-collapse collapse" data-bs-parent="#competences">
+                <div class="accordion-body">
+                    <p><span class="badge bg-primary">Niveau 1</span> S'intégrer dans un service informatique</p>
+
+                    <h4 class="h6">Apprentissages critiques travaillés</h4>
+                    <ul>
+                        <li>AC13.01 – Utiliser un système informatique et ses outils (R1.07, R1.08)</li>
+                        <li>AC13.02 – Lire, exécuter, corriger et modifier un programme (R1.07, R1.08)</li>
+                        <li>AC13.03 – Traduire un algorithme dans un langage donné (R1.07, R1.08)</li>
+                        <li>AC13.04 – Connaître l'architecture et les technologies d'un site Web (SAÉ 1.04)</li>
+                        <li>AC13.05 – Choisir les mécanismes de gestion de données adaptés (R1.07)</li>
+                        <li>AC13.06 – S'intégrer dans un environnement de travail collaboratif (SAÉ 1.03)</li>
+                    </ul>
+
+                    <h4 class="h6">Preuve : AC13.04, l'architecture et les technologies d'un site Web</h4>
+                    <p>Ce site e-portfolio, réalisé avec Symfony, Twig et Bootstrap pendant la SAÉ 1.04.
+                        <a href="https://github.com/kristenp173/e-portfolio_kp" target="_blank">Voir le code sur GitHub</a></p>
+
+                    <h4 class="h6">Analyse réflexive</h4>
+                    <dl class="mb-3">
+                        <dt>1. Expérience</dt>     <dd>À COMPLÉTER : routes, contrôleurs, héritage Twig (base, modèle, pages).</dd>
+                        <dt>2. Ressenti</dt>       <dd>À COMPLÉTER</dd>
+                        <dt>3. Évaluation</dt>     <dd>À COMPLÉTER : ce qui a marché, les erreurs corrigées (guillemet oublié…).</dd>
+                        <dt>4. Analyse</dt>        <dd>À COMPLÉTER</dd>
+                        <dt>5. Conclusion</dt>     <dd>À COMPLÉTER</dd>
+                        <dt>6. Plan d'action</dt>  <dd>À COMPLÉTER</dd>
+                    </dl>
+
+                    <h4 class="h6">Synthèse</h4>
+                    <p><strong>Ce que je sais faire aujourd'hui :</strong> À COMPLÉTER</p>
+                    <p class="mb-0"><strong>AC à retravailler :</strong> À COMPLÉTER</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}
+
+{% block section5 %}
+
+    <h2 class="h4">Bilan et lien avec mon projet professionnel</h2>
+    <p class="mb-0">À COMPLÉTER : la compétence où tu es le plus à l'aise, celle à travailler,
+        et le lien avec l'alternance en réseaux que tu vises.</p>
+
+{% endblock %}
+
+{% block section6 %}
+
+    <a href="{{ path('app_cv') }}" class="btn btn-primary btn-lg">Voir mon CV</a>
+
 {% endblock %}

@@ -1,20 +1,56 @@
-{% extends 'base.html.twig' %}
+{% extends 'modele.html.twig' %}
 
-{% block title %}Hello InscriptionController!{% endblock %}
+{% block title %}Télécharger mon CV | {% endblock %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+{% block section1 %}
+    <h1 class="display-5 fw-bold">Télécharger mon CV</h1>
+    <p class="lead mb-0">Inscrivez-vous en 30 secondes pour recevoir mon CV en PDF ou en Word.</p>
+{% endblock %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+{% block section2 %}
+    <h2 class="h4">Inscription</h2>
+    <form method="post" action="{{ path('app_inscription') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('inscription') }}">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/Cours/sae104/sae104/src/Controller/InscriptionController.php</code></li>
-        <li>Your template at <code>D:/Cours/sae104/sae104/templates/inscription/index.html.twig</code></li>
-    </ul>
-</div>
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom et prénom</label>
+            <input type="text" id="nom" name="nom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Adresse email</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="entreprise" class="form-label">Entreprise (facultatif)</label>
+            <input type="text" id="entreprise" name="entreprise" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+{% endblock %}
+
+{% block section3 %}
+    <h2 class="h4">Mon CV</h2>
+    {% if cv_autorise %}
+        <p>Merci pour votre inscription ! Choisissez votre format :</p>
+        <a href="{{ path('app_cv_telecharger', {format: 'pdf'}) }}" class="btn btn-primary mb-2">Télécharger en PDF</a>
+        <a href="{{ path('app_cv_telecharger', {format: 'docx'}) }}" class="btn btn-outline-primary mb-2">Télécharger en Word</a>
+    {% else %}
+        <p class="mb-0">Remplissez le formulaire pour débloquer le téléchargement de mon CV en PDF et en Word (docx).</p>
+    {% endif %}
+{% endblock %}
+
+{% block section4 %}
+    <h2 class="h4">Vos données</h2>
+    <p class="mb-0">Aucune information n'est enregistrée : ce site n'a pas de base de données.
+        Vos réponses servent seulement à débloquer le téléchargement pendant votre visite.</p>
+{% endblock %}
+
+{% block section5 %}
+    <h2 class="h4">Me contacter directement</h2>
+    <p class="mb-0">Email : <a href="mailto:kristen.perrey@etu.univ-st-etienne.fr">kristen.perrey@etu.univ-st-etienne.fr</a></p>
+{% endblock %}
+
+{% block section6 %}
+    <a href="{{ path('app_cv') }}" class="btn btn-primary btn-lg">Voir mon CV en ligne</a>
 {% endblock %}
